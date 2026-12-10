@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Rent & Ruin's rules, with no game references: prices, the economy factor, the lease rules, debts, visits, the impound and the save
+       format. Everything here is tested offline by RentAndRuin.Tests; the mod DLL feeds it world facts and carries out what it returns. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>RentAndRuin.Core</AssemblyName>
+    <RootNamespace>RentAndRuin.Core</RootNamespace>
+    <Version>0.2.1</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="RentAndRuin.Tests" />
+    <InternalsVisibleTo Include="RentAndRuin" />
+    <InternalsVisibleTo Include="RentAndRuinCheck" />
+  </ItemGroup>
+</Project>

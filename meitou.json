@@ -1,0 +1,8 @@
+{
+  "id": "RentAndRuin",
+  "apiVersion": 8,
+  "version": "0.2.2",
+  "gameVersion": ">=0.27.1",
+  "assemblies": ["RentAndRuin.Core.dll", "RentAndRuin.dll"],
+  "entry": "RentAndRuin.RentMod"
+}
