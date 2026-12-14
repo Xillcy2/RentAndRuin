@@ -80,17 +80,17 @@ internal sealed class LedgerWindow : IUiExtension
             var pad = new UiInsets(8 * s, 0, 6 * s, 0);
             UiStyle style = role switch
             {
-                "window" => new() { Background = WindowBg },
-                "line" => new() { Background = LineBg, Hover = ButtonBg, Active = LineBg, Text = Ink, TextScale = 0.8f * s, TextAlign = "Center VCenter" },
-                "linebad" => new() { Background = LineBg, Hover = ButtonBg, Active = LineBg, Text = Bad, TextScale = 0.8f * s, TextAlign = "Center VCenter" },
+                "window" => new() { Skin = ModWindowStyling.MeitouWindowTheme.Plate, Background = WindowBg },
+                "line" => new() { Skin = ModWindowStyling.MeitouWindowTheme.Button, Background = LineBg, Hover = ButtonBg, Active = LineBg, Text = Ink, TextScale = 0.8f * s, TextAlign = "Center VCenter" },
+                "linebad" => new() { Skin = ModWindowStyling.MeitouWindowTheme.Warning, Background = LineBg, Hover = ButtonBg, Active = LineBg, Text = Bad, TextScale = 0.8f * s, TextAlign = "Center VCenter" },
                 "text" => new() { Text = Ink, TextScale = 0.85f * s, TextPadding = pad },
                 "muted" => new() { Text = Muted, TextScale = 0.8f * s, TextPadding = pad },
                 "bad" => new() { Text = Bad, TextScale = 0.85f * s, TextPadding = pad },
                 "good" => new() { Text = Good, TextScale = 0.85f * s, TextPadding = pad },
-                "title" => new() { Text = Gold, TextScale = 1.1f * s, TextPadding = pad },
+                "title" => new() { Skin = ModWindowStyling.MeitouWindowTheme.PaperTitle, Text = Gold, TextScale = 1.1f * s, TextPadding = pad },
                 "head" => new() { Text = Gold, TextScale = 0.9f * s, TextPadding = pad },
-                "off" => new() { Background = Off, Text = Muted, TextScale = 0.8f * s, TextAlign = "Center VCenter" },
-                _ => new() { Background = ButtonBg, Hover = ButtonHover, Active = ButtonBg, Text = Ink, TextScale = 0.8f * s, TextAlign = "Center VCenter" },
+                "off" => new() { Skin = ModWindowStyling.MeitouWindowTheme.Disabled, Background = Off, Text = Muted, TextScale = 0.8f * s, TextAlign = "Center VCenter" },
+                _ => new() { Skin = ModWindowStyling.MeitouWindowTheme.Button, Background = ButtonBg, Hover = ButtonHover, Active = ButtonBg, Text = Ink, TextScale = 0.8f * s, TextAlign = "Center VCenter" },
             };
             return _styles[name] = r.RegisterStyle(name, style);
         }

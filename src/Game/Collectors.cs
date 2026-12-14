@@ -444,27 +444,34 @@ internal sealed class Collectors(RentSystem sys)
 
     const BindingFlags DialogueFlags = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
     static readonly MethodInfo? SystemOf = typeof(World).GetMethod("SystemOf", DialogueFlags)?.MakeGenericMethod(typeof(DialogueSystem));
-    /// <summary>Internal <c>DialogueSystem.Start(World, CharacterId npc, CharacterId player, int ev, bool quiet = false, bool playerStarted = false)</c>
-    /// (Meitou 0.23.1).</summary>
+    /// <summary>Internal <c>DialogueSystem.Start(World, CharacterId npc, CharacterId player, int ev, bool quiet = false, bool playerStarted = false,
+    /// int seat = -1)</c> (Meitou 0.28: the seat whose window shows it; -1 the seat whose camera is nearest the player character).</summary>
     static readonly MethodInfo? StartTalk = typeof(DialogueSystem).GetMethod("Start", DialogueFlags, null,
-        [typeof(World), typeof(CharacterId), typeof(CharacterId), typeof(int), typeof(bool), typeof(bool)], null);
-    static readonly PropertyInfo? InConversation = typeof(DialogueSystem).GetProperty("InConversation", DialogueFlags);
+        [typeof(World), typeof(CharacterId), typeof(CharacterId), typeof(int), typeof(bool), typeof(bool), typeof(int)], null);
+    /// <summary>Private <c>DialogueSystem.InOpenTalk(CharacterId)</c> (Meitou 0.28, which keeps a conversation per player seat): whether someone is in an
+    /// open conversation. It replaced the single-conversation <c>InConversation</c>.</summary>
+    static readonly MethodInfo? InOpenTalk = typeof(DialogueSystem).GetMethod("InOpenTalk", DialogueFlags, null, [typeof(CharacterId)], null);
+    /// <summary>Private <c>DialogueSystem._opens</c> (Meitou 0.28): the open conversation of each seat's window. <c>Start</c> replaces the one a window
+    /// shows, so the demand talk opens only while no window shows one (what the old <c>InConversation</c> said).</summary>
+    static readonly FieldInfo? Opens = typeof(DialogueSystem).GetField("_opens", BindingFlags.Instance | BindingFlags.NonPublic) is { } f
+        && typeof(System.Collections.ICollection).IsAssignableFrom(f.FieldType) ? f : null;
 
     /// <summary>The first member the demand conversation's fallback needs that this game lacks, or null (for the check program).</summary>
     internal static string? TalkMissing() =>
         SystemOf is null ? "World.SystemOf<T>()"
-        : StartTalk is null ? "DialogueSystem.Start(World, CharacterId, CharacterId, int, bool, bool)"
-        : InConversation is null ? "DialogueSystem.InConversation" : null;
+        : StartTalk is null ? "DialogueSystem.Start(World, CharacterId, CharacterId, int, bool, bool, int)"
+        : InOpenTalk is null ? "DialogueSystem.InOpenTalk(CharacterId)"
+        : Opens is null ? "DialogueSystem._opens" : null;
 
     /// <summary>Opens the demand conversation (the fallback above). True when a conversation is open afterwards (or was already).</summary>
     static bool OpenTalk(World world, CharacterId boss, CharacterId tenant)
     {
         try
         {
-            if (SystemOf?.Invoke(world, null) is not DialogueSystem ds || StartTalk is null || InConversation is null) return true;   // cannot: leave it to the timeout
-            if (InConversation.GetValue(ds) is true) return true;
-            StartTalk.Invoke(ds, [world, boss, tenant, 1, true, false]);   // event 1, quiet, not started by the player
-            bool open = InConversation.GetValue(ds) is true;
+            if (SystemOf?.Invoke(world, null) is not DialogueSystem ds || StartTalk is null || InOpenTalk is null || Opens is null) return true;   // cannot: leave it to the timeout
+            if (Opens.GetValue(ds) is System.Collections.ICollection { Count: > 0 }) return true;   // a window already shows a conversation
+            StartTalk.Invoke(ds, [world, boss, tenant, 1, true, false, -1]);   // event 1, quiet, not started by the player, the seat nearest the tenant
+            bool open = InOpenTalk.Invoke(ds, [boss]) is true;
             RentMod.Log($"visit: the boss stood by the tenant with no conversation open; the mod opened it: {(open ? "open" : "the game refused")}");
             return true;
         }

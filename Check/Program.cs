@@ -54,7 +54,7 @@ void CheckHooks()
     harmony.UnpatchAll("rentandruin.check");
     Check(Houses.Missing() is null, $"giving houses back: {Houses.Missing() ?? "every member found (Property, _properties, _resetBuildings, _publicFlags, _emptiedRevision, RegisterBuilding, Bind, ItemSlots.PlaceBuilding)"}");
     Check(Collectors.Missing() is null, $"removing crews: {Collectors.Missing() ?? "PopulationSystem.Despawn(World, Platoon, bool, bool, PlatoonGone, int) found"}");
-    Check(Collectors.TalkMissing() is null, $"opening the demand talk: {Collectors.TalkMissing() ?? "World.SystemOf<T>, DialogueSystem.Start(World, CharacterId, CharacterId, int, bool, bool) and DialogueSystem.InConversation found"}");
+    Check(Collectors.TalkMissing() is null, $"opening the demand talk: {Collectors.TalkMissing() ?? "World.SystemOf<T>, DialogueSystem.Start(World, CharacterId, CharacterId, int, bool, bool, int) and DialogueSystem.InOpenTalk(CharacterId) and DialogueSystem._opens found"}");
 
 }
 

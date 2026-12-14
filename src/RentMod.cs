@@ -32,6 +32,7 @@ public sealed class RentMod : IMod
 
     public void Initialize(ModContext c)
     {
+        ModWindowStyling.MeitouWindowTheme.Install(c, extensionId: "RentAndRuin");
         Context = c;
         var on = new List<string>();
         var off = new List<string>();
