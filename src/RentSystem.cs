@@ -661,7 +661,9 @@ internal sealed class RentSystem : IPausedCommandHandler, IModSaveData, IStateHa
 
         Charge(world, price);
         double now = world.GameHours;
-        foreach (var b in chosen) beds.SetRentPaid(b.Bed.Id, now + Lodging.WeekHours - 24);
+        // Meitou 0.29.0 keeps a paid bed per paying faction and looks it up by the player's own faction (BedSystem.Pay); the two-argument
+        // SetRentPaid files it under faction 0, which never matches, so the week would be charged again every night.
+        foreach (var b in chosen) beds.SetRentPaid(b.Bed.Id, player, now + Lodging.WeekHours - 24);
         string inn = Houses.Info(world, Data, key)?.Name ?? "the inn";
         State.Bookings.Add(new Booking(key, inn, chosen.Count, price, now + Lodging.WeekHours));
         world.Post(Messages.Booked(inn, chosen.Count, price, Lodging.WeekHours));

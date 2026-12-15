@@ -22,6 +22,7 @@ if (mode is "all" or "save") CheckSave();
 if (mode is "all" or "records") CheckRecords();
 if (mode is "all" or "ui") CheckUi();
 if (mode is "import") ImportCheck.Run(Check, args.Skip(1).FirstOrDefault() ?? "test11");   // slow, needs a save: not part of "all"
+if (mode is "inn") InnCheck.Run(Check, args.Skip(1).FirstOrDefault() ?? "");   // 0.2.5: a booked inn week is free at the game's bed payment; needs a save folder path
 
 Console.WriteLine(failures == 0 ? "ALL PASS" : $"{failures} FAILED");
 return failures;

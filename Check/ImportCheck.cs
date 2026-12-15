@@ -28,7 +28,7 @@ static class ImportCheck
 {
     const RngPurpose Purpose = (RngPurpose)0x5245_4E54;
 
-    sealed record Setup(PopulationData Data, IWalkability Walk, WorldLevelData Levels, Func<float, float, float> Height);
+    internal sealed record Setup(PopulationData Data, IWalkability Walk, WorldLevelData Levels, Func<float, float, float> Height);
 
     internal static void Run(Action<bool, string> check, string saveName)
     {
@@ -237,6 +237,16 @@ static class ImportCheck
     }
 
     // ---------------------------------------------------------------- worlds
+
+    /// <summary>For InnCheck: the same game data, world and copy as this check.</summary>
+    internal static Setup LoadSetupForChecks() => LoadSetup();
+
+    /// <summary>For InnCheck: a world loaded from <paramref name="save"/> with the mod's system in it.</summary>
+    internal static World OpenForChecks(Setup setup, SaveGame save, out RentSystem sys) =>
+        Open(setup, save, new SaveLoadOptions { Appearances = setup.Data.Appearances }, out sys, out _);
+
+    /// <summary>For InnCheck: copies a save folder.</summary>
+    internal static void CopyFolderTo(string from, string to) => CopyFolder(from, to);
 
     static Setup LoadSetup()
     {
