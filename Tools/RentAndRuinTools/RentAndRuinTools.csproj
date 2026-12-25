@@ -8,7 +8,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
-    <GameDir Condition="'$(GameDir)' == ''">$(LOCALAPPDATA)\Meitou\versions\0.29.0</GameDir>
+    <GameDir Condition="'$(GameDir)' == ''">$(LOCALAPPDATA)\Meitou\versions\0.48.0</GameDir>
     <AssemblySearchPath_UseCandidateAssemblyFiles>false</AssemblySearchPath_UseCandidateAssemblyFiles>
   </PropertyGroup>
   <ItemGroup>

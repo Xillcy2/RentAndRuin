@@ -16,9 +16,9 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>RentAndRuin</AssemblyName>
     <RootNamespace>RentAndRuin</RootNamespace>
-    <Version>0.2.5</Version>
+    <Version>0.2.7</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
-    <GameDir Condition="'$(GameDir)' == ''">$(LOCALAPPDATA)\Meitou\versions\0.29.0</GameDir>
+    <GameDir Condition="'$(GameDir)' == ''">$(LOCALAPPDATA)\Meitou\versions\0.48.0</GameDir>
     <!-- The check program's folder and every bin/obj/dist are not part of the mod: a check's bin holds COPIES of game DLLs, and MSBuild would
          otherwise offer them as references ahead of GameDir (a build after a game update then compiles against the old game). -->
     <DefaultItemExcludes>$(DefaultItemExcludes);Check/**;Core/**;Tests/**;Tools/**;**/bin/**;**/obj/**;**/dist/**</DefaultItemExcludes>

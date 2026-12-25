@@ -36,7 +36,7 @@ internal static class Houses
     internal static readonly FieldInfo? EmptiedRevision = Registry.GetField("_emptiedRevision", I);
     internal static readonly MethodInfo? RegisterBuilding = Registry.GetMethod("RegisterBuilding", I, null,
         [typeof(World), typeof(PopulationData), typeof(int), typeof(TownBuilding), typeof(int)], null);
-    internal static readonly MethodInfo? Bind = Registry.GetMethod("Bind", I, null, [typeof(World)], null);
+    internal static readonly MethodInfo? Bind = Registry.GetMethod("Bind", I, null, [typeof(World), typeof(bool)], null);
     internal static readonly MethodInfo? PlaceSlots = typeof(ItemSlots).GetMethod("PlaceBuilding", I, null,
         [typeof(World), typeof(PopulationData), typeof(int), typeof(TownBuilding)], null);
 
@@ -53,7 +53,7 @@ internal static class Houses
         if (PublicFlags is null) return "FixtureRegistry._publicFlags";
         if (EmptiedRevision is null) return "FixtureRegistry._emptiedRevision";
         if (RegisterBuilding is null) return "FixtureRegistry.RegisterBuilding(World, PopulationData, int, TownBuilding, int)";
-        if (Bind is null) return "FixtureRegistry.Bind(World)";
+        if (Bind is null) return "FixtureRegistry.Bind(World, bool)";
         if (PlaceSlots is null) return "ItemSlots.PlaceBuilding(World, PopulationData, int, TownBuilding)";
         return null;
     }
@@ -130,7 +130,7 @@ internal static class Houses
         if (reg.ResidentsTemplate(b) != template) reg.StampResidents(b, template);
         RegisterBuilding!.Invoke(reg, [world, data, site, b, townFaction]);
         foreach (var f in reg.OfBuilding(key)) f.Owner = levelOwner;
-        Bind!.Invoke(reg, [world]);
+        Bind!.Invoke(reg, [world, false]);
         PlaceSlots!.Invoke(world.ItemSlots, [world, data, site, b]);
         world.ItemSlots.TransferBuilding(world, b, levelOwner);
         EmptiedRevision!.SetValue(reg, (long)EmptiedRevision.GetValue(reg)! + 1);   // the host draws the interior again

@@ -1,5 +1,5 @@
-Rent & Ruin 0.2.5
-Needs the newest Meitou. Built and tested on 0.29.0.
+Rent & Ruin 0.2.7
+Needs the newest Meitou. Built and tested on 0.48.0.
 
 RENT & RUIN - a code mod for Meitou (Kenshi)
 ============================================
@@ -90,13 +90,16 @@ GOOD TO KNOW
 
 REQUIREMENTS AND INSTALL
 ------------------------
-Needs the newest Meitou: 0.29.0 or newer (built and tested on Meitou 0.29.0). Put the RentAndRuin folder in Kenshi\mods and
+Needs the newest Meitou: 0.48.0 or newer (built and tested on Meitou 0.48.0). Put the RentAndRuin folder in Kenshi\mods and
 enable "RentAndRuin.mod" in the Meitou launcher (it holds the debt collectors' records; code mods go last in the list). Without
 the .mod enabled, rent and debts still work but no collectors come.
 
 
 VERSION HISTORY
 ---------------
+  0.2.7  Made for Meitou 0.48.0. A house goes back to its town again after an eviction or Move out (newer versions of the game
+         changed the call for it, so the house stayed yours).
+  0.2.6  The ledger now draws its panels and buttons in Meitou UI mode.
   0.2.5  For Meitou 0.29.0 and newer. A week booked at an inn is paid once again: 0.29.0 keeps paid beds per faction, and
          0.2.4 booked them under the wrong one, so each night of the week was charged again (or "Can't afford").
   0.2.4  For Meitou 0.28.2 and newer. When the game does not open the collectors' demand talk by itself, the mod opens it

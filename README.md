@@ -1,6 +1,6 @@
 # RentAndRuin
 
-Source snapshot for version 0.2.5. The installable release is on Steam Workshop.
+Source snapshot for version 0.2.7. The installable release is on Steam Workshop.
 
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3840556699) · [GitHub source](https://github.com/Xillcy2/RentAndRuin)
 

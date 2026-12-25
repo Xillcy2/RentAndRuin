@@ -186,6 +186,29 @@ void CheckUi()
     RentAndRuin.Ui.LedgerWindow.Open = false;
     Check(Find("Rent late") is { } line && line.Bounds.Y > 700 && line.Bounds.Y < 748, $"ui: the money line sits just above the money panel ({Find("Rent late")?.Bounds})");
     Check(Find("Rent late") is { } l2 && host.Dispatch(l2) && RentAndRuin.Ui.LedgerWindow.Open, "ui: clicking the money line opens the ledger");
+    var theme = typeof(ModWindowStyling.MeitouWindowTheme);
+    var slice = AccessTools.Method(AccessTools.TypeByName("Meitou.Game.Ui.Hud.HudComposer"), "DrawControlSlice");
+    var prefix = AccessTools.Method(theme, "PaintNative");
+    var patcher = new Harmony("rentandruin.check.native");
+    patcher.Patch(slice, prefix: new HarmonyMethod(prefix));
+    try
+    {
+        AccessTools.Field(theme, "extension").SetValue(null, "RentAndRuin");
+        AccessTools.Field(theme, "active").SetValue(null, true);
+        var ledger = Frame();
+        var other = ledger.First() with { Name = "Other:panel", Skin = "MeitouModPlate" };
+        object?[] parameters = { ledger.Append(other).ToArray(), System.Numerics.Vector2.Zero, null };
+        prefix.Invoke(null, parameters);
+        var painted = (IReadOnlyList<Meitou.Data.Ui.UiControl>)parameters[0]!;
+        Check(painted.Count > ledger.Count + 1 && painted.Any(c => c.Properties.ContainsKey("ImageTexture")),
+            "ui: native painter adds atlas surfaces to the ledger");
+        Check(ReferenceEquals(painted.Last(), other), "ui: native painter leaves another extension alone");
+    }
+    finally
+    {
+        AccessTools.Field(theme, "active").SetValue(null, false);
+        patcher.Unpatch(slice, prefix);
+    }
     foreach (string b in new[] { "BOOK A WEEK", "PAY 1,015", "MORE TIME (2)", "MOVE OUT", "SHARE 282", "GET THEM (420)", "BORROW 1,000", "BORROW 8,000", "X" })
         Check(Find(b) is not null, $"ui: button {b}");
     Check(Frame().Any(c => c.Caption == "ALL 1,410" && c.Action.Length == 0), "ui: ALL 1,410 is shown off (the purse holds 1,200)");

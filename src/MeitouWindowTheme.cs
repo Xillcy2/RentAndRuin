@@ -33,6 +33,10 @@ internal static class MeitouWindowTheme
         if (screen.Length != 0)
             context.Harmony.Patch(content, postfix: new HarmonyMethod(type, nameof(ScopeWindow)));
         context.Harmony.Patch(painter, prefix: new HarmonyMethod(type, nameof(Paint)));
+        // The native HUD bypasses UiPainter. Apply the same scoped styling before it paints each slice.
+        var composer = player.Assembly.GetType("Meitou.Game.Ui.Hud.HudComposer", throwOnError: true)!;
+        var slice = AccessTools.Method(composer, "DrawControlSlice") ?? throw new MissingMemberException("HudComposer.DrawControlSlice");
+        context.Harmony.Patch(slice, prefix: new HarmonyMethod(type, nameof(PaintNative)));
         context.Harmony.Patch(gameDraw, prefix: new HarmonyMethod(type, nameof(Begin)),
             finalizer: new HarmonyMethod(type, nameof(End)));
     }
@@ -69,6 +73,9 @@ internal static class MeitouWindowTheme
     }
 
     static readonly UiTokens Tokens = new();
+
+    static void PaintNative(ref IReadOnlyList<UiControl> controls, Vector2 mouse, string? activeAction)
+        => Paint(ref controls, mouse, activeAction);
 
     static void Paint(ref IReadOnlyList<UiControl> controls, Vector2 mouse, string? __4)
     {
